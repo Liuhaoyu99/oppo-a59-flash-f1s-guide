@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OPPO A59 系列刷 F1s 6.0 国际版完整刷机教程 —— 线刷 + 卡刷全流程图解">
+<title>OPPO A59 → F1s 6.0 刷机指南 | FLASH OPERATION MANUAL</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg-2: #0d1219;
+    --panel: #11161f;
+    --panel-2: #151c28;
+    --border: #1f2937;
+    --border-2: #2a3648;
+    --fg: #c9d4e3;
+    --fg-dim: #7d8ba1;
+    --fg-bright: #eef4ff;
+    --green: #22d3a7;
+    --green-dim: #0e9f7e;
+    --cyan: #38bdf8;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.75;
+    font-size: 15.5px;
+    background-image:
+      radial-gradient(1200px 500px at 80% -10%, rgba(56,189,248,.06), transparent 60%),
+      radial-gradient(900px 420px at 10% -20%, rgba(34,211,167,.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { background: rgba(34,211,167,.3); color: var(--fg-bright); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-2); }
+  ::-webkit-scrollbar-thumb { background: #26354a; border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: #33476b; }
+
+  /* ─── 顶部阅读进度条 ─── */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    z-index: 1000; box-shadow: 0 0 12px rgba(34,211,167,.8);
+  }
+
+  /* ─── 终端式顶栏 ─── */
+  header {
+    position: sticky; top: 0; z-index: 900;
+    backdrop-filter: blur(12px);
+    background: rgba(10,14,20,.82);
+    border-bottom: 1px solid var(--border);
+  }
+  .termbar {
+    max-width: 1180px; margin: 0 auto; padding: 10px 22px;
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--mono); font-size: 12.5px;
+  }
+  .dots { display: flex; gap: 7px; flex-shrink: 0; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .term-title {
+    color: var(--fg-dim); letter-spacing: .5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .term-title b { color: var(--green); font-weight: 600; }
+  .term-meta { margin-left: auto; color: var(--fg-dim); white-space: nowrap; }
+  .term-meta .blink { color: var(--green); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ─── 侧边导航 ─── */
+  .toc {
+    position: fixed; top: 84px; left: 0; bottom: 0; width: 250px;
+    padding: 22px 18px 40px; overflow-y: auto; z-index: 500;
+    border-right: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(13,18,25,.6), rgba(13,18,25,0));
+  }
+  .toc-label {
+    font-family: var(--mono); font-size: 11px; color: var(--fg-dim);
+    letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .toc a {
+    display: block; color: var(--fg-dim); text-decoration: none;
+    font-size: 13px; padding: 6px 10px; border-radius: 6px;
+    border-left: 2px solid transparent; transition: all .18s;
+  }
+  .toc a:hover { color: var(--fg-bright); background: var(--panel); }
+  .toc a.active {
+    color: var(--green); border-left-color: var(--green);
+    background: rgba(34,211,167,.08);
+  }
+  .toc a.sub { padding-left: 26px; font-size: 12.5px; }
+
+  /* ─── 主布局 ─── */
+  main { max-width: 920px; margin: 0 auto; padding: 40px 26px 120px; }
+
+  /* ─── Hero ─── */
+  .hero { margin: 26px 0 40px; }
+  .hero .kick {
+    font-family: var(--mono); font-size: 12.5px; color: var(--green);
+    letter-spacing: 3px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero .kick::before { content: "❯❯"; color: var(--cyan); }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 44px); font-weight: 800;
+    color: var(--fg-bright); line-height: 1.25; letter-spacing: .5px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(92deg, var(--green), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #type-cursor { color: var(--green); font-weight: 400; animation: blink 1s steps(1) infinite; }
+  .hero .sub {
+    margin-top: 16px; color: var(--fg-dim); font-size: 15px;
+    max-width: 640px;
+  }
+  .hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--border-2); color: var(--cyan);
+    background: rgba(56,189,248,.06);
+  }
+  .chip.warn { color: var(--amber); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.06); }
+  .chip.danger { color: var(--red); border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.06); }
+
+  /* ─── 风险横幅 ─── */
+  .danger-banner {
+    margin: 8px 0 36px; border: 1px solid rgba(248,113,113,.45);
+    border-radius: 12px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(248,113,113,.09), rgba(248,113,113,.03));
+  }
+  .danger-banner .db-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; font-family: var(--mono);
+    color: var(--red); font-size: 13.5px; font-weight: 700; letter-spacing: 1px;
+    border-bottom: 1px solid rgba(248,113,113,.3);
+  }
+  .danger-banner .db-head .ico { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+  .danger-banner .db-body { padding: 14px 18px; font-size: 14px; color: var(--fg); }
+  .danger-banner .db-body ul { margin: 8px 0 0 20px; }
+  .danger-banner .db-body li { margin: 4px 0; }
+
+  /* ─── 区块 ─── */
+  section { margin: 56px 0; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-num {
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    color: var(--bg); background: linear-gradient(135deg, var(--green), var(--cyan));
+    padding: 4px 11px; border-radius: 7px; flex-shrink: 0;
+  }
+  .sec-head h2 { font-size: 24px; color: var(--fg-bright); font-weight: 800; letter-spacing: .5px; }
+  .sec-desc { color: var(--fg-dim); font-size: 14px; margin: 4px 0 22px; padding-left: 2px; }
+  section > .inner { margin-top: 18px; }
+
+  /* ─── 步骤卡片 ─── */
+  .step {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; margin: 18px 0; overflow: hidden;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .step:hover {
+    border-color: var(--border-2);
+    box-shadow: 0 8px 32px rgba(0,0,0,.45);
+  }
+  .step-head {
+    display: flex; align-items: center; gap: 13px;
+    padding: 15px 20px; border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  .step-badge {
+    font-family: var(--mono); font-weight: 800; font-size: 13px;
+    min-width: 34px; height: 34px; border-radius: 9px;
+    display: grid; place-items: center; flex-shrink: 0;
+    color: var(--bg); background: var(--cyan);
+  }
+  .step-badge.g { background: var(--green); }
+  .step-badge.p { background: var(--purple); }
+  .step-head h3 { font-size: 16.5px; color: var(--fg-bright); font-weight: 700; }
+  .step-head .tag {
+    margin-left: auto; font-family: var(--mono); font-size: 11px;
+    color: var(--cyan); border: 1px solid rgba(56,189,248,.3);
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    background: rgba(56,189,248,.06);
+  }
+  .step-body { padding: 18px 20px; }
+  .step-body p { margin: 8px 0; }
+  .step-body ul { margin: 8px 0 8px 22px; }
+  .step-body li { margin: 5px 0; }
+  .step-body li::marker { color: var(--green); }
+
+  /* ─── 代码块 ─── */
+  .cmd {
+    margin: 14px 0; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0b0f16;
+  }
+  .cmd-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 14px; background: #10151f;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; color: var(--fg-dim);
+  }
+  .cmd-bar .c { width: 9px; height: 9px; border-radius: 50%; }
+  .cmd-bar .c.r { background: #ff5f57; } .cmd-bar .c.y { background: #febc2e; } .cmd-bar .c.g { background: #28c840; }
+  .cmd-bar .name { margin-left: 4px; letter-spacing: .5px; }
+  .cmd pre {
+    padding: 14px 16px; overflow-x: auto;
+    font-family: var(--mono); font-size: 13px; line-height: 1.7;
+    color: var(--fg);
+  }
+  .cmd pre .p { color: var(--green); }      /* prompt */
+  .cmd pre .c { color: var(--cyan); }       /* command */
+  .cmd pre .cm { color: var(--fg-dim); }    /* comment */
+  .cmd pre .r { color: var(--red); }
+  .cmd pre .a { color: var(--amber); }
+
+  /* ─── 复制组件 ─── */
+  .link-copy {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 14px 0; padding: 12px 16px;
+    background: #0b0f16; border: 1px solid var(--border-2); border-radius: 10px;
+  }
+  .link-copy .lc-label {
+    font-family: var(--mono); font-size: 11.5px; color: var(--fg-dim);
+    letter-spacing: 1.5px; flex-shrink: 0;
+  }
+  .link-copy code {
+    font-family: var(--mono); font-size: 13.5px; color: var(--cyan);
+    word-break: break-all; flex: 1; min-width: 200px;
+  }
+  .lc-btn, .copy {
+    font-family: var(--mono); font-size: 12px; cursor: pointer;
+    color: var(--green); background: rgba(34,211,167,.08);
+    border: 1px solid rgba(34,211,167,.4); border-radius: 7px;
+    padding: 5px 14px; transition: all .18s; white-space: nowrap;
+  }
+  .lc-btn:hover, .copy:hover { background: rgba(34,211,167,.18); }
+  .lc-btn.done, .copy.done { color: var(--bg); background: var(--green); border-color: var(--green); }
+  .cmd-bar .copy { margin-left: auto; }
+
+  /* ─── 键盘按键 ─── */
+  kbd {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    padding: 2px 8px; margin: 0 2px; border-radius: 6px;
+    color: var(--fg-bright);
+    background: linear-gradient(180deg, #232d3d, #182130);
+    border: 1px solid #34455f;
+    border-bottom-width: 3px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.4);
+    white-space: nowrap;
+  }
+  kbd.plus { border: none; background: none; box-shadow: none; color: var(--fg-dim); padding: 0 3px; }
+
+  /* ─── 提示框 ─── */
+  .note {
+    border-radius: 10px; padding: 13px 16px 13px 44px;
+    margin: 14px 0; font-size: 14px; position: relative;
+    border: 1px solid; line-height: 1.7;
+  }
+  .note::before {
+    content: ""; position: absolute; left: 15px; top: 14px;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-family: var(--mono); font-size: 12px; font-weight: 800;
+    display: grid; place-items: center; color: #0a0e14;
+  }
+  .note.info { border-color: rgba(56,189,248,.4); background: rgba(56,189,248,.07); color: #b8ddf5; }
+  .note.info::before { content: "i"; background: var(--cyan); }
+  .note.warn { border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.07); color: #f3d9a4; }
+  .note.warn::before { content: "!"; background: var(--amber); }
+  .note.danger { border-color: rgba(248,113,113,.5); background: rgba(248,113,113,.08); color: #f5c2c2; }
+  .note.danger::before { content: "×"; background: var(--red); }
+  .note.ok { border-color: rgba(34,211,167,.45); background: rgba(34,211,167,.07); color: #b7e8da; }
+  .note.ok::before { content: "✓"; background: var(--green); }
+  .note b { color: var(--fg-bright); }
+
+  /* ─── 图片 ─── */
+  .shot {
+    margin: 16px 0; border: 1px solid var(--border-2); border-radius: 12px;
+    overflow: hidden; background: #0b0f16;
+  }
+  .shot .imgwrap {
+    display: flex; justify-content: center; align-items: center;
+    padding: 14px; background:
+      repeating-linear-gradient(45deg, #0c111a 0 10px, #0e1420 10px 20px);
+  }
+  .shot img {
+    max-width: 100%; max-height: 520px; height: auto;
+    border-radius: 6px; cursor: zoom-in;
+    box-shadow: 0 4px 24px rgba(0,0,0,.55);
+    transition: transform .2s;
+  }
+  .shot img:hover { transform: scale(1.012); }
+  .shot .cap {
+    padding: 10px 16px; font-size: 12.5px; color: var(--fg-dim);
+    border-top: 1px solid var(--border);
+    font-family: var(--mono); display: flex; gap: 10px; align-items: baseline;
+  }
+  .shot .cap .idx { color: var(--green); flex-shrink: 0; }
+  .shot.portrait { max-width: 420px; margin-left: 0; margin-right: auto; }
+  .shot.portrait .imgwrap img { max-height: 640px; }
+
+  /* ─── 灯箱 ─── */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 2000; display: none;
+    background: rgba(4,7,12,.93); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 30px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 92vw; max-height: 88vh; border-radius: 8px;
+    box-shadow: 0 0 60px rgba(0,0,0,.8);
+  }
+  #lightbox .lb-cap {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 13px; color: var(--fg-dim);
+    background: rgba(0,0,0,.6); padding: 6px 16px; border-radius: 999px;
+    max-width: 80%; text-align: center;
+  }
+  #lightbox .lb-close {
+    position: absolute; top: 18px; right: 24px;
+    font-family: var(--mono); font-size: 30px; color: var(--fg-dim);
+    cursor: pointer; transition: color .2s; user-select: none;
+  }
+  #lightbox .lb-close:hover { color: var(--red); }
+
+  /* ─── 表格 ─── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border: 1px solid var(--border); }
+  th { background: var(--panel-2); color: var(--fg-bright); font-family: var(--mono); font-size: 12.5px; letter-spacing: .5px; }
+  td { background: var(--panel); }
+  td .ok { color: var(--green); } td .no { color: var(--red); } td .w { color: var(--amber); }
+
+  /* ─── 流程串 ─── */
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin: 16px 0; font-family: var(--mono); font-size: 12.5px;
+  }
+  .flow .f-node {
+    padding: 7px 14px; border-radius: 8px;
+    border: 1px solid var(--border-2); color: var(--cyan);
+    background: rgba(56,189,248,.06);
+  }
+  .flow .f-arrow { color: var(--green-dim); }
+
+  /* ─── 页脚 ─── */
+  footer {
+    border-top: 1px solid var(--border); margin-top: 60px;
+    padding: 26px 22px 40px; text-align: center;
+    color: var(--fg-dim); font-size: 13px; font-family: var(--mono);
+  }
+  footer .foot-heart { color: var(--red); }
+
+  /* ─── 响应式 ─── */
+  @media (max-width: 1080px) {
+    .toc { display: none; }
+  }
+  @media (max-width: 640px) {
+    main { padding: 24px 16px 90px; }
+    .term-meta { display: none; }
+    .step-head { flex-wrap: wrap; }
+    .step-head .tag { margin-left: 0; }
+    .hero h1 { font-size: 27px; }
+    .shot.portrait { max-width: 100%; }
+  }
+
+  /* 平滑出现 */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; }
+  .reveal.on { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ═══ 顶栏 ═══ -->
+<header>
+  <div class="termbar">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="term-title"><b>root@a59</b>:~$ flash --guide f1s-6.0 <span id="type-cursor">█</span></div>
+    <div class="term-meta">TARGET: OPPO A59 / F1s &nbsp;·&nbsp; <span class="blink">●</span> REC</div>
+  </div>
+</header>
+
+<!-- ═══ 侧边目录 ═══ -->
+<nav class="toc" id="toc">
+  <div class="toc-label">// 目录 · NAVIGATION</div>
+  <a href="#s0">0 · 原理概述</a>
+  <a href="#s1">1 · 刷前须知</a>
+  <a href="#s1" class="sub">已知 BUG / 兼容性</a>
+  <a href="#s2">2 · 准备工作</a>
+  <a href="#s2" class="sub">资源下载 / 驱动 / Root</a>
+  <a href="#s3">3 · 线刷 F1s 5.1</a>
+  <a href="#s4">4 · 卡刷 F1s 6.0</a>
+  <a href="#s5">5 · 效果图</a>
+  <a href="#s6">6 · FAQ &amp; 排错</a>
+  <a href="#s7">7 · 免责声明</a>
+</nav>
+
+<main>
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+    <div class="kick">ANDROID · MTK6750 · CROSS-FLASH</div>
+    <h1>OPPO <span class="grad">A59 系列</span><br>刷 F1s 6.0 国际版</h1>
+    <p class="sub" id="typed"></p>
+    <div class="chips">
+      <span class="chip">设备: A59m / A59s / R9</span>
+      <span class="chip">目标: F1s 国际版 Android 6.0</span>
+      <span class="chip warn">已知 Bug: 重力感应 / 前置相机</span>
+      <span class="chip danger">风险: 变砖 · 无信号</span>
+    </div>
+  </div>
+
+  <!-- ═══ 风险横幅 ═══ -->
+  <div class="danger-banner">
+    <div class="db-head"><span class="ico">⚠</span> WARNING — 刷机有风险，刷机先备份！</div>
+    <div class="db-body">
+      本教程为民间 DIY 方案，<b>非官方支持</b>。操作前请完整阅读全文，评估风险，并备份一切重要资料。
+      <ul>
+        <li>数据无价：联系人的备份、相册、微信聊天记录等请先导出。</li>
+        <li>按步骤执行，跳过或错序可能导致 <b>变砖 / 无信号 / 无限重启</b>。</li>
+        <li>本教程作者已声明：A59s / R9 <b>不保证成功</b>，A59s 刷后可能出现<b>无信号</b>。</li>
+        <li>如遇问题，善用论坛与搜索引擎自救，或联系作者。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══ 0 原理 ═══ -->
+  <section id="s0">
+    <div class="sec-head"><span class="sec-num">0</span><h2>原理概述：为什么能刷？</h2></div>
+    <p class="sec-desc">先搞懂原理，再动手 —— 知其然，也知其所以然。</p>
+    <div class="inner">
+      <p>OPPO <b>F1s</b> 是面向海外市场的机型，其硬件参数与国内发售的 <b>A59 系列</b>、<b>R9</b> 高度一致：同为 <b>联发科 MT6750</b> 平台（八核 A53 + Mali-T860）、3GB RAM 级别的配置。硬件同源，意味着 <b>ROM 可以跨机型通用</b>——这就是"国际版系统"能刷进国行机器的理论基础。</p>
+      <div class="flow">
+        <span class="f-node">F1s（海外）</span><span class="f-arrow">━━&gt;</span>
+        <span class="f-node">硬件参数 ≈ A59 系列 / R9（国行）</span><span class="f-arrow">━━&gt;</span>
+        <span class="f-node">ROM 理论上通用</span><span class="f-arrow">━━&gt;</span>
+        <span class="f-node">A59 刷入 F1s 6.0 国际版 ✓</span>
+      </div>
+      <div class="note info"><b>为什么要刷国际版？</b> 国际版系统通常更接近原生 Android、预装更少、更新更勤，且带 Google 服务框架（GApps）环境，适合有科学上网需求或偏好干净系统的用户。</div>
+      <div class="note warn"><b>硬件相同 ≠ 固件完全通用。</b> 基带（modem）、射频（RF）配置、分区布局在不同地区版本间存在差异，这正是下文"备份并还原 modem"这一关键步骤的由来。</div>
+    </div>
+  </section>
+
+  <!-- ═══ 1 刷前须知 ═══ -->
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">1</span><h2>刷前须知：BUG 与兼容性</h2></div>
+    <p class="sec-desc">原文作者实测结论，动手前请逐条确认。</p>
+    <div class="inner">
+      <h3 style="margin:6px 0 12px;color:var(--fg-bright);font-size:17px">已知 BUG</h3>
+      <table>
+        <tr><th style="width:44%">问题</th><th>影响范围</th><th style="width:22%">状态</th></tr>
+        <tr><td>重力感应失效</td><td>指南针、微信摇一摇、部分横屏游戏</td><td class="no">✗ 已知</td></tr>
+        <tr><td>前置摄像头无效</td><td>自拍、视频通话前摄</td><td class="no">✗ 已知</td></tr>
+        <tr><td>其他严重 Bug</td><td>日常使用（电话、网络、后摄、续航）</td><td class="ok">✓ 未发现</td></tr>
+      </table>
+      <div class="note danger"><b>自拍党请出门左转。</b> 前置相机无效是硬伤，无法通过设置修复；能接受再继续。</div>
+      <h3 style="margin:22px 0 12px;color:var(--fg-bright);font-size:17px">兼容性说明</h3>
+      <table>
+        <tr><th>机型</th><th>测试结果</th><th>备注</th></tr>
+        <tr><td>A59m</td><td class="ok">✓ 测试成功</td><td>作者实测机型</td></tr>
+        <tr><td>A59s</td><td class="w">⚠ 不保证</td><td>可能出现<b>无信号</b>，刷前慎重</td></tr>
+        <tr><td>R9</td><td class="w">⚠ 不保证</td><td>未验证</td></tr>
+      </table>
+      <div class="note warn">本教程执行流程含两段刷机（先线刷 5.1、再卡刷 6.0），<b>请务必严格按照顺序进行</b>，不要跳步。</div>
+    </div>
+  </section>
+
+  <!-- ═══ 2 准备 ═══ -->
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">2</span><h2>准备工作：兵马未动，粮草先行</h2></div>
+    <p class="sec-desc">下载资源、安装驱动、解锁 Root —— 约需 20~40 分钟。</p>
+    <div class="inner">
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">P1</span><h3>下载资源包</h3><span class="tag">download</span></div>
+        <div class="step-body">
+          <p>需要准备以下文件，<b>建议全部下载到电脑上</b>，而不是手机里：</p>
+          <ul>
+            <li><b>F1s 6.0 卡刷包</b>：<code>A1601EX_11_OTA_002_all_201704120142_wipe</code></li>
+            <li><b>线刷工具</b>：MTK DownloadTool（含 <code>MT6750_Android_scatter</code> 配置文件）</li>
+            <li><b>自定义 Recovery</b>：TWRP_L（作者提供的 TWRP 版本）</li>
+            <li><b>MTK USB 驱动</b>：用于线刷模式（BROM / Preloader）识别</li>
+          </ul>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">resource · 资源传送门</span></div>
+<pre><span class="p">$</span> <span class="c">download --source baidu-pan</span>
+<span class="p">&gt;</span> <span class="a">https://1832161374.share.123pan.cn/123pan/5iCjjv-gUiOd</span></pre>
+          </div>
+          <div class="link-copy">
+            <span class="lc-label">DOWNLOAD · 网盘下载链接</span>
+            <code id="dl-link">https://1832161374.share.123pan.cn/123pan/5iCjjv-gUiOd</code>
+            <button type="button" class="lc-btn" onclick="copyText('dl-link', this)">复制</button>
+          </div>
+          <div class="note info">没有电脑的话线刷无法完成（DownloadTool 是 Windows 程序）。<b>本流程必须依赖电脑</b>，手机只负责卡刷阶段。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">P2</span><h3>安装 MTK 驱动</h3><span class="tag">driver</span></div>
+        <div class="step-body">
+          <p>MTK 芯片进入线刷模式时，电脑会识别出一个特殊的 USB 设备（Preloader / BROM）。没有驱动，DownloadTool 将永远等不到设备。安装步骤：</p>
+          <ol style="margin:8px 0 8px 22px">
+            <li>解压驱动包，运行安装程序（管理员权限）。</li>
+            <li>若系统为 Win8/10 及以上且驱动未签名，需先进入<b>禁用驱动程序强制签名</b>模式：<br>
+              <kbd>设置</kbd> <kbd class="plus">→</kbd> <kbd>更新和安全</kbd> <kbd class="plus">→</kbd> <kbd>恢复</kbd> <kbd class="plus">→</kbd> <kbd>高级启动</kbd> <kbd class="plus">→</kbd> <kbd>立即重启</kbd><br>
+              重启后依次选择 <kbd>疑难解答</kbd> <kbd class="plus">→</kbd> <kbd>高级选项</kbd> <kbd class="plus">→</kbd> <kbd>启动设置</kbd> <kbd class="plus">→</kbd> <kbd>重启</kbd> <kbd class="plus">→</kbd> 按 <kbd>7</kbd>（或 <kbd>F7</kbd>）。</li>
+            <li>驱动安装完成后，可在<b>设备管理器</b>中确认：出现 <code>MediaTek PreLoader USB VCOM Port</code> 或类似条目即为成功。</li>
+          </ol>
+          <div class="note warn">安装驱动时手机<b>不要连接电脑</b>；装好后，线刷阶段手机<b>关机状态下按住 <kbd>音量+</kbd></b> 再插线，驱动才会被触发。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge p">P3</span><h3>Root 并刷入 TWRP_L</h3><span class="tag">root + recovery</span></div>
+        <div class="step-body">
+          <p>卡刷与备份都依赖第三方 Recovery。流程：</p>
+          <ol style="margin:8px 0 8px 22px">
+            <li><b>Root</b>：使用「小欧工程师」等工具对手机进行 Root 授权。</li>
+            <li>通过 Root 后的环境（如 Flashify / 小欧工程师内的 Recovery 刷入功能）把 <b>TWRP_L</b> 刷入 Recovery 分区。</li>
+            <li>重启进 Recovery 验证：关机后按 <kbd>音量-</kbd> <kbd class="plus">+</kbd> <kbd>主页键</kbd> <kbd class="plus">+</kbd> <kbd>开机键</kbd>，若能进入 TWRP 界面即成功。</li>
+          </ol>
+          <div class="note danger">刷入 Recovery 前请再次确认 TWRP_L 与机型匹配。<b>刷错 Recovery 可能直接导致无法开机（砖）</b>。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">P4</span><h3>备份一切需备份的资料</h3><span class="tag">backup</span></div>
+        <div class="step-body">
+          <p>原教程在「刷前须知」中反复强调：<b>备份！备份！备份！</b></p>
+          <ul>
+            <li>重要文件：导出到电脑或 OTG U 盘。</li>
+            <li>应用数据：微信/QQ 聊天记录、游戏存档等单独备份。</li>
+            <li>系统级备份：后续步骤中会在 TWRP 里单独备份 <b>modem</b> 分区（恢复信号的关键，见第 3 章）。</li>
+          </ul>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">backup · 黄金法则</span></div>
+<pre><span class="p">$</span> <span class="c">backup --all --to pc</span>
+<span class="cm"># 数据无价。宁可多备份，不可不备份。</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow" style="margin-top:22px">
+        <span class="f-node">P1 下载</span><span class="f-arrow">→</span>
+        <span class="f-node">P2 驱动</span><span class="f-arrow">→</span>
+        <span class="f-node">P3 Root+TWRP</span><span class="f-arrow">→</span>
+        <span class="f-node">P4 备份</span><span class="f-arrow">→</span>
+        <span class="f-node">开始线刷</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ 3 线刷 ═══ -->
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">3</span><h2>线刷 F1s 5.1 系统</h2></div>
+    <p class="sec-desc">Phase 1 · 通过 USB 数据线，用 DownloadTool 将底层固件写入手机（约 10 分钟）。</p>
+    <div class="inner">
+      <div class="note info"><b>什么是线刷？</b> 线刷（Flash via cable）指通过 USB 连接电脑，由 PC 端工具直接把固件写入手机存储芯片。它比卡刷更底层、更彻底，也是"救砖"的主要手段。本阶段先用 5.1 固件打底，为下一步卡刷 6.0 做准备。</div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">1</span><h3>关机，组合键进入 Recovery</h3><span class="tag">REC mode</span></div>
+        <div class="step-body">
+          <p>将手机关机。关机状态下<b>同时按住</b>以下三个键，直到进入 Recovery 界面：</p>
+          <p style="text-align:center;margin:16px 0">
+            <kbd>音量 -</kbd> <kbd class="plus">+</kbd>
+            <kbd>主页键</kbd> <kbd class="plus">+</kbd>
+            <kbd>开机键</kbd>
+          </p>
+          <div class="shot portrait">
+            <div class="imgwrap"><img src="images/01.png" alt="三键组合进入 Recovery" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 01]</span> 进入 TWRP Recovery 后的主界面</div>
+          </div>
+          <div class="note warn">如果进不了 Recovery，可能是按键时机不对：关机后先按住 <kbd>音量-</kbd> 与 <kbd>主页键</kbd>，再按 <kbd>开机键</kbd>，屏幕亮起出现 LOGO 后松开开机键、保持其余两键。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">2</span><h3>备份 modem 分区（关键！）</h3><span class="tag">backup · modem</span></div>
+        <div class="step-body">
+          <p>在 TWRP 主界面依次选择：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · 备份 modem</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Backup</span> <span class="cm">（备份）</span>
+<span class="p">&gt;</span> 勾选 <span class="a">modem</span> 分区
+<span class="p">&gt;</span> 执行备份，完成后退出</pre>
+          </div>
+          <p><b>modem</b> 分区保存着基带（Baseband）与射频参数，是手机打电话、上网的根本。刷入国际版 ROM 后信号可能丢失，届时需要用它恢复 —— <b>这一步不可跳过</b>。</p>
+          <div class="note ok">备份完成后，<b>立刻连接电脑</b>，将 sdcard 下的 <code>twrp</code> 文件夹复制到电脑上 —— 因为下一步「五清」会抹掉手机里的所有数据，包括这份备份！</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">3</span><h3>清除数据 —— 五清</h3><span class="tag">wipe · 五清</span></div>
+        <div class="step-body">
+          <p>在 TWRP 中选择 <b>清除（Wipe）</b>，按下图勾选全部五项：</p>
+          <div class="shot portrait">
+            <div class="imgwrap"><img src="images/02.png" alt="五清勾选界面" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 02]</span> 五清勾选：Dalvik/ART Cache、System、Data、Internal Storage、Cache</div>
+          </div>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · 五清</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Wipe</span> <span class="cm">（清除）</span>
+<span class="p">&gt;</span> 勾选 <span class="a">Dalvik Cache / System / Data / Internal Storage / Cache</span>
+<span class="p">&gt;</span> Swipe to Wipe <span class="cm">（滑动确认清除）</span></pre>
+          </div>
+          <div class="note danger">五清会删除手机<b>内部存储中的所有文件</b>。请确认第 2 步的 <code>twrp</code> 备份文件夹已经拷到电脑，否则 modem 备份将随之消失。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">4</span><h3>打开 DownloadTool，导入 Scatter 文件</h3><span class="tag">downloadtool</span></div>
+        <div class="step-body">
+          <p>在电脑上启动 <b>DownloadTool</b> 线刷工具，完成两件事：</p>
+          <ol style="margin:8px 0 8px 22px">
+            <li>按 <kbd>F5</kbd>（或点击按钮）打开加载界面。</li>
+            <li>点击 <b>Scatter Load</b>，导入 <code>MT6750_Android_scatter</code> 配置文件 —— 该文件描述了固件各分区（preloader、boot、system…）在存储中的位置。</li>
+          </ol>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">downloadtool · 初始化</span></div>
+<pre><span class="p">$</span> <span class="c">./DownloadTool.exe</span>
+<span class="p">&gt;</span> 按 <span class="a">F5</span> → 点击 <span class="a">Scatter Load</span> → 选择 <span class="a">MT6750_Android_scatter</span>
+<span class="cm"># 若工具已自动加载 scatter，可忽略此步</span></pre>
+          </div>
+          <div class="note info">Scatter 文件通常在固件包根目录。导入成功后，工具列表会显示出 preloader / recovery / boot / system 等所有分区条目。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">5</span><h3>进入研发模式，导入 TWRP_L</h3><span class="tag">密码: oppodeve</span></div>
+        <div class="step-body">
+          <p>DownloadTool 的部分高级选项藏在「研发模式」中：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">downloadtool · 研发模式</span></div>
+<pre><span class="p">&gt;</span> 点击 <span class="c">研发模式</span>
+<span class="p">&gt;</span> 输入密码: <span class="a">oppodeve</span>
+<span class="p">&gt;</span> 选择 <span class="c">recovery</span> 分区
+<span class="p">&gt;</span> 导入 <span class="a">TWRP_L</span> 镜像</pre>
+          </div>
+          <div class="shot">
+            <div class="imgwrap"><img src="images/03.png" alt="DownloadTool 研发模式" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 03]</span> DownloadTool 研发模式：输入密码 oppodeve，选择 recovery 并导入 TWRP_L</div>
+          </div>
+          <div class="note warn">密码区分大小写：<code>oppodeve</code>，全部小写。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">6</span><h3>Start All —— 关机状态下连接电脑</h3><span class="tag">flash · start</span></div>
+        <div class="step-body">
+          <p>一切就绪，开始写入：</p>
+          <ol style="margin:8px 0 8px 22px">
+            <li>点击 <b>Start all</b>，工具进入等待设备状态。</li>
+            <li>手机保持<b>关机状态</b>，按住 <kbd>音量+</kbd> 不放，插入数据线连接电脑。</li>
+            <li>待 DownloadTool 进度条有反应后，即可松开 <kbd>音量+</kbd>。</li>
+            <li>等待所有分区写入完成，进度条走到 <b>100%</b>，线刷结束。</li>
+          </ol>
+          <div class="shot">
+            <div class="imgwrap"><img src="images/04.png" alt="Start All 线刷进行中" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 04]</span> DownloadTool 线刷中：各分区顺序写入，等待进度条跑完</div>
+          </div>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">downloadtool · 线刷</span></div>
+<pre><span class="p">&gt;</span> 点击 <span class="c">Start all</span>
+<span class="p">&gt;</span> 手机【关机】→ 按住 <span class="a">音量+</span> → 插入 USB
+<span class="p">&gt;</span> 进度条开始走动 → 松开 <span class="a">音量+</span> → 等待 <span class="a">100%</span></pre>
+          </div>
+          <div class="note ok">线刷完成！现在手机已处于 F1s 5.1 底层系统。不要急着开机 —— 直接进入下一阶段卡刷 6.0。</div>
+          <div class="note danger">若进度条长时间无反应：检查驱动是否装好（设备管理器）、数据线是否支持数据传输（很多线只能充电）、是否更换 USB 口 / 电脑尝试。切勿在写入中断开数据线！</div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <span class="f-node">REC 备份 modem</span><span class="f-arrow">→</span>
+        <span class="f-node">五清</span><span class="f-arrow">→</span>
+        <span class="f-node">导入 scatter</span><span class="f-arrow">→</span>
+        <span class="f-node">研发模式</span><span class="f-arrow">→</span>
+        <span class="f-node">Start All ✓</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ 4 卡刷 ═══ -->
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">4</span><h2>卡刷 F1s 6.0 系统</h2></div>
+    <p class="sec-desc">Phase 2 · 在 TWRP 中刷入 6.0 卡刷包并恢复信号（约 10~20 分钟）。</p>
+    <div class="inner">
+      <div class="note info"><b>什么是卡刷？</b> 卡刷（Flash via SD）指把刷机包放进手机存储，在 Recovery 中直接安装。本阶段的 6.0 包 <code>A1601EX_11_OTA_002_all_201704120142_wipe</code> 属于整包（all），自带 wipe 动作。</div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">1</span><h3>拔线，重新进入 Recovery</h3><span class="tag">REC mode</span></div>
+        <div class="step-body">
+          <p>拔掉数据线，按之前的组合键再次进入 TWRP Recovery：</p>
+          <p style="text-align:center;margin:16px 0">
+            <kbd>音量 -</kbd> <kbd class="plus">+</kbd>
+            <kbd>主页键</kbd> <kbd class="plus">+</kbd>
+            <kbd>开机键</kbd>
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">2</span><h3>拷贝文件到手机 sdcard</h3><span class="tag">transfer</span></div>
+        <div class="step-body">
+          <p>把电脑上的以下内容转移至手机 sdcard（通过 TWRP 的 MTP 模式，或取出 SD 卡用读卡器拷贝）：</p>
+          <ul>
+            <li><code>twrp</code> 文件夹 —— 内含第 3 章备份的 modem 镜像，稍后要用来恢复信号</li>
+            <li><code>A1601EX_11_OTA_002_all_201704120142_wipe</code> —— 6.0 卡刷包</li>
+          </ul>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">transfer · 文件清单</span></div>
+<pre><span class="p">$</span> <span class="c">cp -r twrp/ A1601EX_11_OTA_002_all_201704120142_wipe /sdcard/</span>
+<span class="cm"># ├── /sdcard/twrp/                                （modem 备份）
+# └── /sdcard/A1601EX_11_OTA_002_all_201704120142_wipe （6.0 卡刷包）</span></pre>
+          </div>
+          <div class="note warn">卡刷包通常是一个 zip 文件（或文件夹）。若 TWRP 的 MTP 传输不稳定，优先用读卡器 + SD 卡方案，更可靠。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">3</span><h3>刷入 6.0 卡刷包</h3><span class="tag">install</span></div>
+        <div class="step-body">
+          <p>在 TWRP 中选择安装，定位到卡刷包并滑动确认刷入：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · install</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Install</span> <span class="cm">（安装）</span>
+<span class="p">&gt;</span> 选择 <span class="a">A1601EX_11_OTA_002_all_201704120142_wipe</span>
+<span class="p">&gt;</span> Swipe to Confirm Flash <span class="cm">（滑动确认刷入）</span></pre>
+          </div>
+          <div class="shot portrait">
+            <div class="imgwrap"><img src="images/05.png" alt="TWRP 刷入 6.0 卡刷包" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 05]</span> TWRP 刷入 F1s 6.0 卡刷包（A1601EX 整包）</div>
+          </div>
+          <div class="note warn"><b>挂载失败不用理！</b> 原教程明确提示：刷入过程中若出现挂载（mount）失败的提示，直接忽略，不影响刷入结果。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">4</span><h3>清理 —— 清空 Data</h3><span class="tag">wipe data</span></div>
+        <div class="step-body">
+          <p>刷入完成后，进入清理（Wipe）选项，<b>清空 Data 分区</b>：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · wipe data</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Wipe</span> <span class="cm">（清理）</span>
+<span class="p">&gt;</span> 选择 <span class="a">Data</span> → 滑动确认 <span class="cm">（清空 Data）</span></pre>
+          </div>
+          <div class="note info">清空 Data 是为了让 6.0 系统以干净状态首次启动，避免旧数据导致 FC（闪退）或异常。卡刷包名字里的 <code>wipe</code> 也可能已包含此动作，但手动执行一次更保险。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">5</span><h3>还原 modem —— 恢复信号</h3><span class="tag">restore · modem</span></div>
+        <div class="step-body">
+          <p>回到 TWRP 主界面，选择<b>还原（Restore）</b>，选中第 2 步拷回手机的 <code>twrp</code> 备份文件夹中的 modem 备份并还原：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · restore modem</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Restore</span> <span class="cm">（还原）</span>
+<span class="p">&gt;</span> 选择备份 → 勾选 <span class="a">modem</span> → 滑动确认还原</pre>
+          </div>
+          <div class="shot portrait">
+            <div class="imgwrap"><img src="images/06.png" alt="还原 modem 恢复信号" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 06]</span> TWRP 还原 modem —— 恢复基带与信号</div>
+          </div>
+          <div class="note ok">这一步是<b>恢复信号</b>的关键。国际版 ROM 的 modem 与国行硬件不匹配会导致无信号，把国行原装的 modem 镜像还原回去即可解决。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge">6</span><h3>重启，进入系统</h3><span class="tag">reboot</span></div>
+        <div class="step-body">
+          <p>一切就绪，点击<b>重启（Reboot）→ 系统（System）</b>：</p>
+          <div class="cmd">
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · reboot</span></div>
+<pre><span class="p">&gt;</span> <span class="c">Reboot</span> <span class="cm">（重启）</span>
+<span class="p">&gt;</span> <span class="a">System</span> <span class="cm">（系统）</span></pre>
+          </div>
+          <div class="shot portrait">
+            <div class="imgwrap"><img src="images/07.png" alt="卡刷完成准备重启" loading="lazy"></div>
+            <div class="cap"><span class="idx">[IMG 07]</span> 还原 modem 完成，TWRP 界面（下一步：重启进入系统）</div>
+          </div>
+          <div class="note warn"><b>首次进入较慢，需 5~10 分钟，请耐心等待。</b> 第一次开机系统要进行初始化与优化（dex 编译），进度条卡住很久是正常现象，不要误以为死机而强拔电池。</div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <span class="f-node">进 REC</span><span class="f-arrow">→</span>
+        <span class="f-node">拷文件</span><span class="f-arrow">→</span>
+        <span class="f-node">刷 6.0</span><span class="f-arrow">→</span>
+        <span class="f-node">清 Data</span><span class="f-arrow">→</span>
+        <span class="f-node">还原 modem</span><span class="f-arrow">→</span>
+        <span class="f-node">重启 ✓</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ 5 效果图 ═══ -->
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">5</span><h2>效果图：F1s 6.0 国际版</h2></div>
+    <p class="sec-desc">原作者的实测截图，感受一下刷完后的系统面貌。</p>
+    <div class="inner">
+      <div class="shot portrait">
+        <div class="imgwrap"><img src="images/08.png" alt="F1s 6.0 效果图 1" loading="lazy"></div>
+        <div class="cap"><span class="idx">[IMG 08]</span> 刷机完成 · 效果图 ①</div>
+      </div>
+      <div class="shot portrait">
+        <div class="imgwrap"><img src="images/09.png" alt="F1s 6.0 效果图 2" loading="lazy"></div>
+        <div class="cap"><span class="idx">[IMG 09]</span> 刷机完成 · 效果图 ②</div>
+      </div>
+      <div class="shot portrait">
+        <div class="imgwrap"><img src="images/10.png" alt="F1s 6.0 效果图 3" loading="lazy"></div>
+        <div class="cap"><span class="idx">[IMG 10]</span> 刷机完成 · 效果图 ③</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6 FAQ ═══ -->
+  <section id="s6">
+    <div class="sec-head"><span class="sec-num">6</span><h2>FAQ &amp; 排错指南</h2></div>
+    <p class="sec-desc">常见问题速查 —— 按症状对号入座。</p>
+    <div class="inner">
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：DownloadTool 一直等不到设备 / 进度条不动</h3></div>
+        <div class="step-body">
+          <ul>
+            <li>确认 MTK 驱动已正确安装（设备管理器可见 VCOM 端口）。</li>
+            <li>换一根<b>能传数据</b>的数据线（很多充电线是纯供电的）。</li>
+            <li>换 USB 口（优先主板后置 USB 2.0），或换一台电脑试。</li>
+            <li>确认手机处于<b>完全关机</b>状态，且按住 <kbd>音量+</kbd> 后再插线。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：刷完没有信号 / 打电话打不出</h3></div>
+        <div class="step-body">
+          <p>大概率是 modem 没有还原成功。重新进 TWRP：<b>还原（Restore）→ 选择 modem 备份 → 还原</b>，再重启。若备份丢失，只能重新线刷并从头执行，或找同机型提取的 modem 镜像。</p>
+          <div class="note warn">A59s 机型刷后<b>天生可能无信号</b>（原教程已注明），这不是操作失误，而是机型差异。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：卡在开机 LOGO / 无限重启</h3></div>
+        <div class="step-body">
+          <p>先别慌：</p>
+          <ol style="margin:8px 0 8px 22px">
+            <li>进 TWRP，重新执行「清 Data」后再重启（很多情况是旧数据冲突）。</li>
+            <li>还不行就<b>重新线刷 5.1</b> 底包，再走一遍卡刷流程。</li>
+            <li>线刷本身是最强的"救砖"手段 —— 只要 DownloadTool 能识别设备，就还能救回来。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：刷入时报「挂载失败」/「mount failed」</h3></div>
+        <div class="step-body">
+          <p>原教程原话：<b>「挂载失败不用理！」</b> 该提示不影响本次刷入结果，忽略即可。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：微信摇一摇 / 指南针没反应，前摄黑屏</h3></div>
+        <div class="step-body">
+          <p>这是<b>已知 Bug</b>，属预期行为：重力感应失效影响摇一摇、指南针与横屏类应用；前置摄像头不可用。二者均无法通过软件修复，请接受或回刷国行系统。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：首次开机非常慢，是否死机？</h3></div>
+        <div class="step-body">
+          <p>首次开机需 <b>5~10 分钟</b>，期间可能多次重启或长时间停在开机动画，属于系统初始化正常过程。耐心等待，不要强制断电。超过 15 分钟仍无动静，再考虑重新刷入。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-badge g">?</span><h3>Q：想回到国行系统怎么办？</h3></div>
+        <div class="step-body">
+          <p>思路相同：找到对应机型的国行卡刷包 / 线刷包，按本教程流程反向操作（备份 modem → 五清 → 刷国行包 → 还原 modem）。国行包可前往官方论坛、固件站获取。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ 7 免责声明 ═══ -->
+  <section id="s7">
+    <div class="sec-head"><span class="sec-num">7</span><h2>免责声明</h2></div>
+    <div class="inner">
+      <div class="note danger">
+        刷机属于<b>高危 DIY 操作</b>，可能导致设备变砖、数据丢失、保修失效。<br>
+        本页面内容整理自<a style="color:var(--cyan)" href="https://www.jianshu.com/p/00b2714abfd0" target="_blank" rel="noopener">简书文章《【OPPO】A59系 刷F1s 6.0国际版教程》</a>（作者：Hahars），仅供学习交流。<br>
+        <b>请自行评估风险并承担责任</b> —— 操作前务必完整备份，祝刷机顺利。✌
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>OPPO A59 → F1s 6.0 · FLASH OPERATION MANUAL <span class="foot-heart">♥</span></div>
+  <div style="margin-top:6px">source: jianshu.com/p/00b2714abfd0 · images extracted &amp; bundled locally</div>
+  <div style="margin-top:6px;color:#4d5b70">ROOT@A59:~$ reboot --into system && enjoy</div>
+</footer>
+
+<!-- ═══ 灯箱 ═══ -->
+<div id="lightbox">
+  <span class="lb-close" onclick="closeLightbox()">✕</span>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+/* ── 阅读进度条 ── */
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = pct + '%';
+}, { passive: true });
+
+/* ── 打字机效果 ── */
+const texts = [
+  'root@a59:~$ 本教程基于简书 Hahars 的实操贴整理，图文全流程：线刷 → 卡刷 → 恢复信号。',
+  'root@a59:~$ 警告：刷机有风险，刷机先备份。全程约 1 小时，请按步执行。'
+];
+const typedEl = document.getElementById('typed');
+let ti = 0, ci = 0, deleting = false;
+function typeLoop() {
+  const cur = texts[ti];
+  typedEl.textContent = 'root@a59:~$ ' + cur.slice(0, ci);
+  if (!deleting) {
+    if (ci < cur.length) { ci++; setTimeout(typeLoop, 42); return; }
+    setTimeout(() => { deleting = true; typeLoop(); }, 3200);
+  } else {
+    if (ci > 0) { ci--; setTimeout(typeLoop, 10); return; }
+    deleting = false; ti = (ti + 1) % texts.length;
+    setTimeout(typeLoop, 600);
+  }
+}
+typeLoop();
+
+/* ── 复制功能 ── */
+function copyText(el, btn) {
+  let text;
+  if (typeof el === 'string') text = document.getElementById(el) ? document.getElementById(el).textContent.trim() : el;
+  else text = el.textContent.trim();
+  const done = b => {
+    if (!b) return;
+    b.textContent = '已复制'; b.classList.add('done');
+    setTimeout(() => { b.textContent = '复制'; b.classList.remove('done'); }, 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => done(btn)).catch(() => fallback(text, btn));
+  } else fallback(text, btn);
+}
+function fallback(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  if (btn) { btn.textContent = '已复制'; btn.classList.add('done'); setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600); }
+}
+document.querySelectorAll('.cmd').forEach(cmd => {
+  const bar = cmd.querySelector('.cmd-bar');
+  const pre = cmd.querySelector('pre');
+  if (!bar || !pre) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'copy'; btn.textContent = '复制';
+  btn.addEventListener('click', () => copyText(pre, btn));
+  bar.appendChild(btn);
+});
+
+/* ── 滚动出现动画 ── */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: .08 });
+document.querySelectorAll('.step, section').forEach(el => {
+  el.classList.add('reveal'); io.observe(el);
+});
+
+/* ── 灯箱 ── */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-cap');
+document.querySelectorAll('.shot img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    const cap = img.closest('.shot').querySelector('.cap');
+    lbCap.textContent = cap ? cap.textContent.trim() : '';
+    lb.classList.add('open');
+  });
+});
+function closeLightbox() { lb.classList.remove('open'); }
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ── 侧边目录高亮 ── */
+const tocLinks = document.querySelectorAll('#toc a[href^="#"]');
+const secs = [...tocLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const tocIO = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+secs.forEach(s => tocIO.observe(s));
+</script>
+</body>
+</html>
