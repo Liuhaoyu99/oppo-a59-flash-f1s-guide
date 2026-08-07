@@ -497,7 +497,7 @@
           </ul>
           <div class="cmd">
             <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">resource · 资源传送门</span></div>
-<pre><span class="p">$</span> <span class="c">download --source baidu-pan</span>
+<pre class="only-link"><span class="p">$</span> <span class="c">download --source baidu-pan</span>
 <span class="p">&gt;</span> <span class="a">https://1832161374.share.123pan.cn/123pan/5iCjjv-gUiOd</span></pre>
           </div>
           <div class="link-copy">
@@ -983,7 +983,14 @@ document.querySelectorAll('.cmd').forEach(cmd => {
   if (!bar || !pre) return;
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'copy'; btn.textContent = '复制';
-  btn.addEventListener('click', () => copyText(pre, btn));
+  btn.addEventListener('click', () => {
+    let text = pre.textContent.trim();
+    if (pre.classList.contains('only-link')) {
+      const m = text.match(/https?:\/\/\S+/);
+      text = m ? m[0] : text;
+    }
+    copyText(text, btn);
+  });
   bar.appendChild(btn);
 });
 
