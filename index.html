@@ -527,15 +527,12 @@
       <div class="step">
         <div class="step-head"><span class="step-badge p">P3</span><h3>刷入 TWRP_L（第三方 Recovery）</h3><span class="tag">recovery</span></div>
         <div class="step-body">
-          <p>卡刷与备份 modem 都依赖 <b>TWRP</b>。这里说明两点：</p>
-          <ul style="margin:8px 0 8px 22px">
-            <li><b>root 不是必须的</b> —— 原教程提到的「小欧工程师」root 流程并非刷机必需，更像是作者的推广（广告）；核心只是把 Recovery 换成 <b>TWRP_L</b>。</li>
-            <li>如果设备之前刷过第三方 REC（如<b>奇兔 Recovery</b> 等），它通常<b>不支持导入/导出 modem 分区</b>，会导致后续无法备份与还原 modem —— 直接刷入 <b>TWRP_L</b> 即可解决。</li>
-          </ul>
+          <p>卡刷与备份 modem 都依赖 <b>TWRP</b>。root 不是必须的，核心只是把 Recovery 换成 <b>TWRP_L</b>。如果设备之前刷过第三方 REC（如<b>奇兔 Recovery</b> 等），它通常<b>不支持导入/导出 modem 分区</b>，会导致后续无法备份与还原 modem —— 直接刷入 <b>TWRP_L</b> 即可解决。</p>
           <p>刷入 TWRP_L 的途径：</p>
           <ol style="margin:8px 0 8px 22px">
-            <li>已 Root：可通过 Flashify 等工具直接刷入 Recovery 分区。</li>
-            <li>未 Root：借助电脑，用线刷工具（DownloadTool）或 fastboot 将 TWRP_L 写入 recovery 分区。</li>
+            <li><b>已有第三方 Recovery</b>（如奇兔 Recovery）：直接在 Recovery 中刷入 TWRP_L 镜像（Recovery 刷 Recovery）。</li>
+            <li><b>已 Root</b>：可通过 Flashify 等工具直接刷入 Recovery 分区。</li>
+            <li><b>没有刷过 Recovery</b>：借助电脑，用线刷工具（DownloadTool）把 TWRP_L 写入 recovery 分区。注意：OPPO 出厂<b>阉割了 fastboot</b>，无法通过 fastboot 刷入。</li>
             <li>重启进 Recovery 验证：关机后<b>同时按住 <kbd>音量-</kbd> <kbd class="plus">+</kbd> <kbd>电源键</kbd></b>，若能进入 TWRP 界面即成功。</li>
           </ol>
           <div class="note danger">刷入 Recovery 前请再次确认 TWRP_L 与机型匹配。<b>刷错 Recovery 可能直接导致无法开机（砖）</b>。</div>
