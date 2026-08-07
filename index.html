@@ -497,7 +497,7 @@
           </ul>
           <div class="cmd">
             <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">resource · 资源传送门</span></div>
-<pre class="only-link"><span class="p">$</span> <span class="c">download --source baidu-pan</span>
+<pre class="only-link"><span class="p">PS&gt;</span> <span class="c">download --source baidu-pan</span>
 <span class="p">&gt;</span> <span class="a">https://1832161374.share.123pan.cn/123pan/5iCjjv-gUiOd</span></pre>
           </div>
           <div class="link-copy">
@@ -548,7 +548,7 @@
           </ul>
           <div class="cmd">
             <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">backup · 黄金法则</span></div>
-<pre><span class="p">$</span> <span class="c">backup --all --to pc</span>
+<pre><span class="p">PS&gt;</span> <span class="c">backup --all --to pc</span>
 <span class="cm"># 数据无价。宁可多备份，不可不备份。</span></pre>
           </div>
         </div>
@@ -632,7 +632,7 @@
           </ol>
           <div class="cmd">
             <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">downloadtool · 初始化</span></div>
-<pre><span class="p">$</span> <span class="c">./DownloadTool.exe</span>
+<pre><span class="p">PS&gt;</span> <span class="c">DownloadTool.exe</span>
 <span class="p">&gt;</span> 按 <span class="a">F5</span> → 点击 <span class="a">Scatter Load</span> → 选择 <span class="a">MT6750_Android_scatter</span>
 <span class="cm"># 若工具已自动加载 scatter，可忽略此步</span></pre>
           </div>
@@ -724,9 +724,13 @@
           </ul>
           <div class="cmd">
             <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">transfer · 文件清单</span></div>
-<pre><span class="p">$</span> <span class="c">cp -r twrp/ A1601EX_11_OTA_002_all_201704120142_wipe /sdcard/</span>
-<span class="cm"># ├── /sdcard/twrp/                                （modem 备份）
-# └── /sdcard/A1601EX_11_OTA_002_all_201704120142_wipe （6.0 卡刷包）</span></pre>
+<pre><span class="cm">需要拷贝的内容（Windows 资源管理器操作）：</span>
+<span class="cm">├── twrp 文件夹                                 （modem 备份）</span>
+<span class="cm">└── A1601EX_11_OTA_002_all_201704120142_wipe.zip （6.0 卡刷包）</span>
+
+<span class="cm">1. TWRP 主界面 → Mount → 勾选 Data / Micro SD</span>
+<span class="cm">2. USB 连接电脑 → 打开「此电脑」→ 进入手机设备（MTP）</span>
+<span class="cm">3. 将上面两项直接拖入手机「内部存储」根目录</span></pre>
           </div>
           <div class="note warn">卡刷包通常是一个 zip 文件（或文件夹）。若 TWRP 的 MTP 传输不稳定，优先用读卡器 + SD 卡方案，更可靠。</div>
         </div>
@@ -751,15 +755,16 @@
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-badge">4</span><h3>清理 —— 清空 Data</h3><span class="tag">wipe data</span></div>
+        <div class="step-head"><span class="step-badge">4</span><h3>格式化 Data（Format Data）</h3><span class="tag">format data</span></div>
         <div class="step-body">
-          <p>刷入完成后，进入清理（Wipe）选项，<b>清空 Data 分区</b>：</p>
+          <p>刷入完成后，进入清理（Wipe）选项，选择<b>格式化 Data（Format Data）</b>，输入 <code>yes</code> 确认：</p>
           <div class="cmd">
-            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · wipe data</span></div>
+            <div class="cmd-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="name">twrp · format data</span></div>
 <pre><span class="p">&gt;</span> <span class="c">Wipe</span> <span class="cm">（清理）</span>
-<span class="p">&gt;</span> 选择 <span class="a">Data</span> → 滑动确认 <span class="cm">（清空 Data）</span></pre>
+<span class="p">&gt;</span> <span class="a">Format Data</span> <span class="cm">（格式化 Data）</span>
+<span class="p">&gt;</span> 输入 <span class="a">yes</span> → 确认格式化</pre>
           </div>
-          <div class="note info">清空 Data 是为了让 6.0 系统以干净状态首次启动，避免旧数据导致 FC（闪退）或异常。卡刷包名字里的 <code>wipe</code> 也可能已包含此动作，但手动执行一次更保险。</div>
+          <div class="note warn"><b>注意：要用「格式化 Data」而不是「清除 Data」。</b> 普通清除（Wipe Data）只是删除分区内的文件，不会重建分区结构，可能残留 5.1 系统的分区结构，导致后续异常；<b>格式化（Format Data）</b> 会重建 ext4 分区结构并重新挂载，彻底清掉旧系统残留，让 6.0 以干净状态首次启动。</div>
         </div>
       </div>
 
@@ -801,7 +806,7 @@
         <span class="f-node">进 REC</span><span class="f-arrow">→</span>
         <span class="f-node">拷文件</span><span class="f-arrow">→</span>
         <span class="f-node">刷 6.0</span><span class="f-arrow">→</span>
-        <span class="f-node">清 Data</span><span class="f-arrow">→</span>
+        <span class="f-node">格式化 Data</span><span class="f-arrow">→</span>
         <span class="f-node">还原 modem</span><span class="f-arrow">→</span>
         <span class="f-node">重启 ✓</span>
       </div>
@@ -860,7 +865,7 @@
         <div class="step-body">
           <p>先别慌：</p>
           <ol style="margin:8px 0 8px 22px">
-            <li>进 TWRP，重新执行「清 Data」后再重启（很多情况是旧数据冲突）。</li>
+            <li>进 TWRP，重新执行「格式化 Data」后再重启（很多情况是旧数据冲突）。</li>
             <li>还不行就<b>重新线刷 5.1</b> 底包，再走一遍卡刷流程。</li>
             <li>线刷本身是最强的"救砖"手段 —— 只要 DownloadTool 能识别设备，就还能救回来。</li>
           </ol>
