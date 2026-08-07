@@ -401,7 +401,7 @@
   <a href="#s1">1 · 刷前须知</a>
   <a href="#s1" class="sub">已知 BUG / 兼容性</a>
   <a href="#s2">2 · 准备工作</a>
-  <a href="#s2" class="sub">资源下载 / 驱动 / Root</a>
+  <a href="#s2" class="sub">资源下载 / 驱动 / Recovery</a>
   <a href="#s3">3 · 线刷 F1s 5.1</a>
   <a href="#s4">4 · 卡刷 F1s 6.0</a>
   <a href="#s5">5 · 效果图</a>
@@ -482,7 +482,7 @@
   <!-- ═══ 2 准备 ═══ -->
   <section id="s2">
     <div class="sec-head"><span class="sec-num">2</span><h2>准备工作：兵马未动，粮草先行</h2></div>
-    <p class="sec-desc">下载资源、安装驱动、解锁 Root —— 约需 20~40 分钟。</p>
+    <p class="sec-desc">下载资源、安装驱动、刷入 TWRP —— 约需 20~40 分钟。</p>
     <div class="inner">
 
       <div class="step">
@@ -525,12 +525,17 @@
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-badge p">P3</span><h3>Root 并刷入 TWRP_L</h3><span class="tag">root + recovery</span></div>
+        <div class="step-head"><span class="step-badge p">P3</span><h3>刷入 TWRP_L（第三方 Recovery）</h3><span class="tag">recovery</span></div>
         <div class="step-body">
-          <p>卡刷与备份都依赖第三方 Recovery。流程：</p>
+          <p>卡刷与备份 modem 都依赖 <b>TWRP</b>。这里说明两点：</p>
+          <ul style="margin:8px 0 8px 22px">
+            <li><b>root 不是必须的</b> —— 原教程提到的「小欧工程师」root 流程并非刷机必需，更像是作者的推广（广告）；核心只是把 Recovery 换成 <b>TWRP_L</b>。</li>
+            <li>如果设备之前刷过第三方 REC（如<b>奇兔 Recovery</b> 等），它通常<b>不支持导入/导出 modem 分区</b>，会导致后续无法备份与还原 modem —— 直接刷入 <b>TWRP_L</b> 即可解决。</li>
+          </ul>
+          <p>刷入 TWRP_L 的途径：</p>
           <ol style="margin:8px 0 8px 22px">
-            <li><b>Root</b>：使用「小欧工程师」等工具对手机进行 Root 授权。</li>
-            <li>通过 Root 后的环境（如 Flashify / 小欧工程师内的 Recovery 刷入功能）把 <b>TWRP_L</b> 刷入 Recovery 分区。</li>
+            <li>已 Root：可通过 Flashify 等工具直接刷入 Recovery 分区。</li>
+            <li>未 Root：借助电脑，用线刷工具（DownloadTool）或 fastboot 将 TWRP_L 写入 recovery 分区。</li>
             <li>重启进 Recovery 验证：关机后<b>同时按住 <kbd>音量-</kbd> <kbd class="plus">+</kbd> <kbd>电源键</kbd></b>，若能进入 TWRP 界面即成功。</li>
           </ol>
           <div class="note danger">刷入 Recovery 前请再次确认 TWRP_L 与机型匹配。<b>刷错 Recovery 可能直接导致无法开机（砖）</b>。</div>
@@ -557,7 +562,7 @@
       <div class="flow" style="margin-top:22px">
         <span class="f-node">P1 下载</span><span class="f-arrow">→</span>
         <span class="f-node">P2 驱动</span><span class="f-arrow">→</span>
-        <span class="f-node">P3 Root+TWRP</span><span class="f-arrow">→</span>
+        <span class="f-node">P3 刷入 TWRP</span><span class="f-arrow">→</span>
         <span class="f-node">P4 备份</span><span class="f-arrow">→</span>
         <span class="f-node">开始线刷</span>
       </div>
